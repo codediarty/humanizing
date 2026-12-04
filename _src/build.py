@@ -30,7 +30,7 @@ HOST = "humanizing.ai.kr"
 BRAND = "한국휴머나이징"
 BRAND_SP = "한국 휴머나이징"          # 띄어 쓴 이름(검색용 alternateName 에만. 화면 로고는 2026.11.22 부터 붙여 씀)
 BRAND_EN = "Korean Humanizing"
-VER = "20261204a"
+VER = "20261204b"
 TODAY = "2026-11-24"
 # 한국휴머나이징 배포(AIMarker 서버 프로젝트 버전 36, 엔진은 AIMarker 와 같음 · 2026.11.21 22:38)
 API = "https://script.google.com/macros/s/AKfycbzLgl7l-cOndrkq5n0SdKLMaSy7_MCcymbFtt590_KCYByazHlQU2G6ynA4lbrUOODOmg/exec"
@@ -51,7 +51,7 @@ PACKS = [
     {"id": "lt", "name": "라이트", "tok": 100, "price": 9900, "per": "99원", "who": "자기소개서 · 짧은 과제", "chars": "약 16,600자", "pg": "약 10페이지", "sub": "AI 작성률 낮추기, 미니멀하게", "doc": "레포트"},
     {"id": "pl", "name": "플러스", "tok": 350, "price": 19900, "per": "약 57원", "who": "레포트 · 과제 여러 편", "chars": "약 58,300자", "pg": "약 35페이지", "sub": "AI 작성률 낮추기, 합리적으로", "doc": "레포트"},
     {"id": "pr", "name": "프로", "tok": 1000, "price": 39900, "per": "약 40원", "who": "논문 · 학위논문", "chars": "약 166,600자", "pg": "약 100페이지", "best": "추천 요금제", "save": "플러스 대비 이용 단가 30% 절감", "sub": "AI 작성률 낮추기, 더 효과적으로", "doc": "논문"},
-    {"id": "mx", "name": "맥스", "tok": 2000, "price": 69900, "per": "약 34원", "who": "논문 전체 · 여러 편", "chars": "약 333,300자", "pg": "약 250페이지", "top": "최대 할인 혜택", "save": "플러스 대비 이용 단가 39% 절감", "sub": "반복 변환으로 AI 작성률 극한까지 낮추기", "doc": "논문"},
+    {"id": "mx", "name": "맥스", "tok": 2000, "price": 69900, "per": "약 34원", "who": "논문 전체 · 여러 편", "chars": "약 333,300자", "pg": "약 250페이지", "top": "최대 할인 혜택", "save": "플러스 대비 이용 단가 약 40% 절감", "sub": "반복 변환으로 AI 작성률 극한까지 낮추기", "doc": "논문"},
 ]
 COST = {"check": (0, 0), "hum": (6, 3)}   # 2026.11.23 대표 '1.5배는 앞으로 결제분부터': 휴머나이징 100자 0.6토큰(1,000자 6) · 최소 3(서버 AM서버.gs 1.4.0). 예전 메모 → 1,000자당 토큰 · 최소 토큰(서버 AM서버.gs 1.3.1 과 같게: AI 작성률 검사 무료, 휴머나이징 1,000자 6토큰)
 
@@ -354,7 +354,7 @@ def demo_card():
             '<span class="dm-arr" aria-hidden="true">%s</span>'
             '<div class="dm to good wait"><small>개선된 AI 작성률</small><b>– <em>변환 전</em></b><div class="dm-bar"><i style="width:0"></i></div></div></div>'
             '<p class="dm5-cut" aria-live="polite"></p>'
-            '<div class="demo-legend"><span class="a"><i></i>AI 작성 의심 문장</span><span class="h"><i></i>개선된 문장</span><span class="demo-state" aria-live="polite"></span></div>'
+            '<div class="demo-legend"><span class="a"><i></i>AI 패턴 문장</span><span class="h"><i></i>개선된 문장</span><span class="demo-state" aria-live="polite"></span></div>'
             '<div class="demo-doc">%s</div>'
             '<div class="demo-ft"><a class="btn btn-p btn-s demo-go" href="#tool" data-hum-go>%s<span>내 문서 AI 작성률 낮추기</span></a>'
             '<a class="btn btn-g btn-s" href="#tool" data-tool>무료로 검사하기</a><p class="note">%s</p></div></div>') % (
@@ -393,7 +393,7 @@ def plus_strike(p):
 def save_badge(p, tag="p", cls="sv2"):
     if not p.get("save"):
         return ""
-    m = re.search(r"\d+%", p["save"])
+    m = re.search(r"(?:약 )?\d+%", p["save"])
     return '<%s class="%s">플러스 대비 이용 단가 <b>%s 절감</b></%s>' % (tag, cls, m.group(0) if m else p["save"], tag)   # 2026.11.24 23:09 대표 문구(예전 '플러스 대비 토큰당 약 N% 절약')
 
 
@@ -430,7 +430,7 @@ def calc_block():
             '<script type="application/json" id="calcData">%s</script></div>') % (btns, data)
 
 
-def cta_band(h="내기 전에 30초, AI 작성률부터 확인하세요", p="회원가입도 카드 등록도 없이 바로 결과를 확인하세요. AI 작성 의심 문장이 있을 때만 변환하면 됩니다."):   # 2026.11.25 대표 문구 결(예전: 가입도 카드 등록도 없이 무료로 검사합니다. 걸리는 문장이 있을 때만 휴머나이징하면 됩니다.)
+def cta_band(h="내기 전에 30초, AI 작성률부터 확인하세요", p="회원가입도 카드 등록도 없이 바로 결과를 확인하세요. AI 패턴 문장이 있을 때만 변환하면 됩니다."):   # 2026.11.25 대표 문구 결(예전: 가입도 카드 등록도 없이 무료로 검사합니다. 걸리는 문장이 있을 때만 휴머나이징하면 됩니다.)
     return ('<section class="sec-s cta-sec"><div class="wrap"><div class="cta rv"><h2>%s</h2><p>%s</p><div class="btns"><a class="btn btn-p btn-l" href="/#tool" data-tool>%sAI 작성률 무료로 확인하기</a>'
             '<a class="btn btn-g btn-l" href="/pricing/">요금 보기</a></div></div></div></section>') % (h, p, ico("search"))
 
@@ -475,7 +475,7 @@ def hero_with_tool(eyebrow, h1, lead, pts=None, cls="hero"):
 
 def example_section(h2="감지된 AI 패턴만 선별 제거하고,<br>원문의 의미는 그대로", alt=False):   # 2026.11.24 개편안 10절(예전: 보라색 문장이 사라질 때까지, 뜻은 그대로 두고 말투만 사람처럼)
     return ('<section class="sec%s" id="example"><div class="wrap"><div class="center"><p class="kick">%s엔진 측정 결과</p><h2 class="h2">%s</h2>'
-            '<p class="sub">아래 예시는 %s 자체 분석 엔진의 측정 결과입니다. 연한 파란 바탕은 AI 작성 의심 문장, 초록색은 개선된 문장입니다.</p></div>%s</div></section>') % (
+            '<p class="sub">아래 예시는 %s 자체 분석 엔진의 측정 결과입니다. 연한 파란 바탕은 AI 패턴 문장, 초록색은 개선된 문장입니다.</p></div>%s</div></section>') % (
         " alt" if alt else "", ico("eye"), h2, BRAND, compare_block())
 
 
