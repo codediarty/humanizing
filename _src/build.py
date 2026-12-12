@@ -32,6 +32,7 @@ from icons import ICONS  # noqa: E402
 import pages as P  # noqa: E402
 import more_kw as MK  # noqa: E402
 import auto_home as AH  # noqa: E402   2026.12.07 문서 개선 판매 화면(copycheck _src/auto 에서 복사됨)
+import tool1212 as TK  # noqa: E402   2026.12.12 대학 과제 · 자소서 무료 도구 쪽(형제끼리 겹치지 않게 사이트마다 하나, 글은 브라우저 안에서만)
 import hg_pages as HP  # noqa: E402    2026.12.07 새 검색어 쪽 · 가이드 두 편
 
 # ---------------- 설정 ----------------
@@ -149,7 +150,7 @@ def footer():
     cols = [
         ("서비스", [("/#tool", "무료 AI 작성률 검사"), ("/#price", "AI 작성률 낮추기 · 19,000원"), ("/pricing/", "요금 · 토큰 충전"), ("/humanize/", "토큰 코드 사용"), ("/faq/", "자주 묻는 질문")]),
         ("AI 윤문 · 교정", [("/" + u, t) for u, t in FT_POLISH]),
-        ("파일 · 가이드", [("/" + u, t) for u, t in FT_FILE] + [("/guide/", "윤문 · 교정 가이드")] + [("/" + u, t) for u, t in FT_GUIDE]),
+        ("파일 · 가이드", [("/" + u, t) for u, t in FT_FILE] + [("/" + TK.PATH, "자소서 글자수 세기")] + [("/guide/", "윤문 · 교정 가이드")] + [("/" + u, t) for u, t in FT_GUIDE]),
         ("회사 · 정책", [("/about/", "회사 소개"), ("/terms/", "이용약관"), ("/privacy/", "개인정보처리방침"), ("mailto:" + BIZ["mail"], "문의 " + BIZ["mail"])]),
     ]
     return footer_html(cols)
@@ -818,7 +819,7 @@ def llms_full():
 
 
 # 2026.12.07 손님에게 보이는 글에 '자동'이 없어야 하는 쪽(새로 만들거나 고친 쪽). 스크립트 · 스타일 · 주석은 빼고 봄
-NOAUTO_PATHS = ["", "pricing/", "faq/", "guide/"] + [S["path"] for S in HP.PAGES] + ["guide/%s/" % g["slug"] for g in HP.GUIDES]
+NOAUTO_PATHS = ["", "pricing/", "faq/", "guide/"] + [S["path"] for S in HP.PAGES] + ["guide/%s/" % g["slug"] for g in HP.GUIDES] + [TK.PATH]   # 2026.12.12 도구 쪽도
 
 
 def visible(h):
@@ -879,6 +880,7 @@ if __name__ == "__main__":
     build_redirects()   # 12.07 부터 넘김 쪽 없음(MERGED 비움)
     build_guides()
     build_static()
+    TK.build(globals())   # 2026.12.12 대학 과제 · 자소서 무료 도구 쪽(tool1212.py)
     build_seo()
     problems = verify()
     print("pages", len(PAGES), "problems", len(problems))
