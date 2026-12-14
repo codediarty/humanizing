@@ -151,7 +151,7 @@ def footer():
     cols = [
         ("서비스", [("/#tool", "무료 문서 검사"), ("/#price", "AI 티 없애기 · 39,000원"), ("/pricing/", "이용 요금"), ("/humanize/", "토큰 코드 사용"), ("/faq/", "자주 묻는 질문")]),   # 12.14 메인 검색어 뺌
         ("AI 윤문 · 교정", [("/" + u, t) for u, t in FT_POLISH]),
-        ("파일 · 가이드", [("/" + u, t) for u, t in FT_FILE] + [("/" + RS.PATH, "자소서 AI 표절검사")] + [("/guide/", "윤문 · 교정 가이드")] + [("/" + u, t) for u, t in FT_GUIDE]),
+        ("파일 · 가이드", [("/" + u, t) for u, t in FT_FILE] + [("/" + RS.PATH, "자소서 AI 표절검사"), ("/copykiller-ai-plagiarism-lower/", "카피킬러 AI 표절률 낮추는 법")] + [("/guide/", "윤문 · 교정 가이드")] + [("/" + u, t) for u, t in FT_GUIDE]),
         ("회사 · 정책", [("/about/", "회사 소개"), ("/terms/", "이용약관"), ("/privacy/", "개인정보처리방침"), ("mailto:" + BIZ["mail"], "문의 " + BIZ["mail"])]),
     ]
     return footer_html(cols)
@@ -188,7 +188,7 @@ WEBSITE = {"@type": "WebSite", "@id": SITE + "/#website", "name": BRAND, "altern
 APP = {"@type": "WebApplication", "@id": SITE + "/#app", "name": BRAND + " AI 윤문", "url": SITE + "/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web",
        "inLanguage": "ko-KR", "description": "AI가 쓴 한국어 문서를 우리말답게 윤문합니다. 한글 · 워드 · PDF 파일을 무료로 검사하고, 결제하면 문서 전체를 윤문해 같은 형식의 파일로 돌려 드립니다(문서 1건 39,000원).",
        "featureList": ["무료 검사(20만 자)", "AI가 쓴 티가 나는 문장 표시", "AI 윤문 · AI 문장 교정(한국어 전용 엔진, 생성 AI 없음)", "한글 HWP · HWPX · 워드 DOCX 파일은 같은 형식으로", "PDF · 텍스트 파일 지원", "숫자 · 이름 · 인용 보존"],
-       "offers": {"@type": "AggregateOffer", "priceCurrency": "KRW", "lowPrice": "0", "highPrice": "19000", "offerCount": "2"}, "publisher": {"@id": SITE + "/#org"}}
+       "offers": {"@type": "AggregateOffer", "priceCurrency": "KRW", "lowPrice": "0", "highPrice": "39000", "offerCount": "2"}, "publisher": {"@id": SITE + "/#org"}}
 
 
 def ld_faq(faq):
@@ -533,7 +533,7 @@ HG = "hg"
 def search_chips():
     """첫 화면 아래 한국휴머나이징 주제 쪽으로 가는 줄(검색어 쪽 안쪽 링크)"""
     items = [("ai-polish/", "AI 윤문"), ("sentence-correction/", "AI 문장 교정"), ("document-correction/", "AI 문서 교정"), ("readability/", "문장 가독성"),
-             ("translationese/", "번역투 고치기"), ("hwp-ai-check/", "한글(HWP) 파일 AI 검사"), ("word-ai-check/", "워드 파일 AI 검사"), ("pdf-ai-check/", "PDF AI 검사")]
+             ("translationese/", "번역투 고치기"), ("hwp-ai-check/", "한글(HWP) 파일 AI 검사"), ("word-ai-check/", "워드 파일 AI 검사"), ("pdf-ai-check/", "PDF AI 검사"), ("copykiller-ai-plagiarism-lower/", "카피킬러 AI 표절률 낮추는 법")]   # 12.14 17:40 대표
     return ('<section class="au-sec" id="topics"><div class="au-wrap"><div class="au-head"><p class="au-kick">AI 윤문 · 문서 교정</p><h2 class="au-h2">문서 종류와 파일 형식별로<br><em>더 알아보기</em></h2></div>'
             '<div class="au-chips">%s</div></div></section>') % "".join('<a class="au-chip" href="/%s">%s%s</a>' % (u, esc(t), AH.ic("arrow")) for u, t in items)
 
