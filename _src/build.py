@@ -101,9 +101,9 @@ def header(path):
     nav = "".join('<a href="/%s"%s>%s</a>' % (p, ' aria-current="page"' if path == p else "", t) for p, t in NAV)
     mnav = "".join('<a href="/%s">%s</a>' % (p, t) for p, t in NAV)
     return (topbar() + '<header class="hd" id="hd"><div class="wrap hd-in">%s<nav class="nav" aria-label="주요 메뉴">%s</nav>'
-            '<div class="hd-r"><a class="btn btn-g btn-s hd-tk" href="/#price">AI 윤문</a><a class="btn btn-p btn-s" href="/#tool" data-tool>%s<span class="hl">무료 문서 검사</span><span class="hs">무료 검사</span></a>'
+            '<div class="hd-r"><a class="btn btn-g btn-s hd-tk" href="/#price">AI 티 없애기</a><a class="btn btn-p btn-s" href="/#tool" data-tool>%s<span class="hl">무료 문서 검사</span><span class="hs">무료 검사</span></a>'
             '<button class="menu-btn" id="menuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav">%s</button></div></div></header>'
-            '<nav class="mnav" id="mnav" aria-label="모바일 메뉴">%s<a href="/#tool" data-tool>무료 문서 검사</a><a href="/#price">AI 윤문 · 19,000원</a><a href="/guide/">가이드</a><a href="/humanize/">토큰 코드 사용</a><a href="/about/">회사 소개</a></nav>') % (LOGO, nav, ico("search"), ico("menu"), mnav)
+            '<nav class="mnav" id="mnav" aria-label="모바일 메뉴">%s<a href="/#tool" data-tool>무료 문서 검사</a><a href="/#price">AI 티 없애기 · 39,000원</a><a href="/guide/">가이드</a><a href="/humanize/">토큰 코드 사용</a><a href="/about/">회사 소개</a></nav>') % (LOGO, nav, ico("search"), ico("menu"), mnav)
 
 
 # 2.0 신뢰 디자인(2026.11.25 대표 17:08 '디자인좀 대폭 개선해봐 지금은 좀 가벼워보여 신뢰감있게'): 머리글 위 운영 정보 띠.
@@ -149,7 +149,7 @@ FT_GUIDE = [("guide/noun-chains/", "명사 나열 고치기"), ("guide/redundant
 
 def footer():
     cols = [
-        ("서비스", [("/#tool", "무료 문서 검사"), ("/#price", "AI 윤문 · 19,000원"), ("/pricing/", "이용 요금"), ("/humanize/", "토큰 코드 사용"), ("/faq/", "자주 묻는 질문")]),   # 12.14 메인 검색어 뺌
+        ("서비스", [("/#tool", "무료 문서 검사"), ("/#price", "AI 티 없애기 · 39,000원"), ("/pricing/", "이용 요금"), ("/humanize/", "토큰 코드 사용"), ("/faq/", "자주 묻는 질문")]),   # 12.14 메인 검색어 뺌
         ("AI 윤문 · 교정", [("/" + u, t) for u, t in FT_POLISH]),
         ("파일 · 가이드", [("/" + u, t) for u, t in FT_FILE] + [("/" + RS.PATH, "자소서 AI 표절검사")] + [("/guide/", "윤문 · 교정 가이드")] + [("/" + u, t) for u, t in FT_GUIDE]),
         ("회사 · 정책", [("/about/", "회사 소개"), ("/terms/", "이용약관"), ("/privacy/", "개인정보처리방침"), ("mailto:" + BIZ["mail"], "문의 " + BIZ["mail"])]),
@@ -174,7 +174,7 @@ def footer_html(cols, about="AI가 쓴 한국어 문서를 우리말답게 윤�
     return ('<footer class="ft"><div class="wrap"><div class="ft-top"><div>%s<p>%s</p></div>%s</div>'
             '<div class="ft-biz"><b>운영</b> %s · 대표 %s · 사업자등록번호 %s · 통신판매업 신고 %s<br>%s · %s<br>'
             '다른 AI 탐지 서비스의 이름은 각 권리자의 상표이며, %s은 해당 서비스와 제휴 관계가 없습니다. AI 작성률과 판정은 %s 판정 기준으로 계산한 값입니다.<br>© 2026 %s. All rights reserved.</div></div></footer>'
-            '<div class="mcta" id="mcta"><a class="btn btn-p" href="/#tool" data-tool>%s무료 검사</a><a class="btn btn-g" href="/#price">AI 윤문</a></div>') % (
+            '<div class="mcta" id="mcta"><a class="btn btn-p" href="/#tool" data-tool>%s무료 검사</a><a class="btn btn-g" href="/#price">AI 티 없애기</a></div>') % (
         LOGO, about, c, BIZ["name"], BIZ["ceo"], BIZ["no"], BIZ["ecom"], BIZ["addr"], BIZ["mail"], BRAND, BRAND, BRAND, ico("search"))
 
 
@@ -186,7 +186,7 @@ ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": BRAND, "alternate
        "address": {"@type": "PostalAddress", "streetAddress": "서부로 2066 성균관대학교 브릿지팩토리", "addressLocality": "수원시 장안구", "addressRegion": "경기도", "postalCode": "16419", "addressCountry": "KR"}}
 WEBSITE = {"@type": "WebSite", "@id": SITE + "/#website", "name": BRAND, "alternateName": [BRAND_SP, BRAND_EN, BRAND + " AI 윤문"], "url": SITE + "/", "inLanguage": "ko-KR", "publisher": {"@id": SITE + "/#org"}}   # 12.07(예전 셋째 이름: 한국휴머나이징 AI 휴머나이저)
 APP = {"@type": "WebApplication", "@id": SITE + "/#app", "name": BRAND + " AI 윤문", "url": SITE + "/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web",
-       "inLanguage": "ko-KR", "description": "AI가 쓴 한국어 문서를 우리말답게 윤문합니다. 한글 · 워드 · PDF 파일을 무료로 검사하고, 결제하면 문서 전체를 윤문해 같은 형식의 파일로 돌려 드립니다(문서 1건 19,000원).",
+       "inLanguage": "ko-KR", "description": "AI가 쓴 한국어 문서를 우리말답게 윤문합니다. 한글 · 워드 · PDF 파일을 무료로 검사하고, 결제하면 문서 전체를 윤문해 같은 형식의 파일로 돌려 드립니다(문서 1건 39,000원).",
        "featureList": ["무료 검사(20만 자)", "AI가 쓴 티가 나는 문장 표시", "AI 윤문 · AI 문장 교정(한국어 전용 엔진, 생성 AI 없음)", "한글 HWP · HWPX · 워드 DOCX 파일은 같은 형식으로", "PDF · 텍스트 파일 지원", "숫자 · 이름 · 인용 보존"],
        "offers": {"@type": "AggregateOffer", "priceCurrency": "KRW", "lowPrice": "0", "highPrice": "19000", "offerCount": "2"}, "publisher": {"@id": SITE + "/#org"}}
 
@@ -569,7 +569,7 @@ def build_home_1124():   # 12.07 전 첫 화면(토큰 도구, 참고로 남김 
 
 def build_humanize():
     """토큰 도구(토큰 코드를 받은 손님용). 2026.12.07 부터 다시 이 쪽에서 엶(검색 제외, NOINDEX_1207). 메일의 /humanize/?pass= 단추 · 충전 창 #buy- 가 그대로 됨"""
-    body = hero_with_tool('<b>토큰</b> AI 작성률 검사 · 휴머나이징', '토큰 코드로 AI 작성률 낮추기', '받은 토큰 코드로 글을 검사하고 사람 문장으로 다듬는 도구입니다. 문서 한 건을 통째로 맡길 때는 <a href="/#price">AI 작성률 낮추기(문서 1건 19,000원)</a>가 더 간편합니다.', cls="hero lp-hero")
+    body = hero_with_tool('<b>토큰</b> AI 작성률 검사 · 휴머나이징', '토큰 코드로 AI 작성률 낮추기', '받은 토큰 코드로 글을 검사하고 사람 문장으로 다듬는 도구입니다. 문서 한 건을 통째로 맡길 때는 <a href="/#price">AI 티 없애기(문서 1건 39,000원)</a>가 더 간편합니다.', cls="hero lp-hero")
     body += demo_json() + P.how_section(ico) + price_section() + cta_band()
     page("humanize/", "토큰 코드로 AI 작성률 낮추기 · 휴머나이징 도구 | " + BRAND, BRAND + " 토큰 도구. 받은 토큰 코드로 한글 · 워드 · PDF 파일의 AI 작성률을 검사하고 AI로 검출된 문장을 사람 문장으로 바꿉니다.",
          body, ld=[APP, ld_crumbs([("토큰 도구", "humanize/")])], tool=True, priority="0.5")
@@ -579,11 +579,11 @@ def build_pricing():
     trail = [("요금", "pricing/")]
     # 2026.12.14 대표 '카피체크 자동 개선인데 왜 토큰이고 상품도 그렇지 … 형제들도 언매칭 아니야?': 요금 쪽은 AI 윤문(문서 1건 19,000원) 하나만.
     #   예전 아래 칸 '여러 글을 직접 다듬는다면, 토큰 충전'(pricing_cards · calc_block) · P.pricing_detail · MK.PRICING_MORE · P.PRICE_FAQ 는 이 쪽에서 뺌(함수는 남김, 토큰 도구 /humanize/ 는 그대로)
-    body = ('<section class="ph ph-price"><div class="wrap">%s<h1 class="h1">한국휴머나이징 요금</h1><p class="lead">검사는 언제나 무료이고, AI 윤문은 문서 1건 19,000원이에요(20만 자까지). 결제하면 바로 시작해 보통 5분 이내에 올린 것과 같은 형식의 파일로 드려요.</p></div></section>' % crumbs_html(trail)
+    body = ('<section class="ph ph-price"><div class="wrap">%s<h1 class="h1">한국휴머나이징 요금</h1><p class="lead">검사는 언제나 무료이고, AI 티 없애기는 문서 1건 39,000원이에요(20만 자까지). 결제하면 바로 시작해 보통 5분 이내에 올린 것과 같은 형식의 파일로 드려요.</p></div></section>' % crumbs_html(trail)
             + AH.price(HG) + AH.how(HG))
     body += '<section class="sec alt"><div class="wrap-n"><h2 class="h2 center">결제 · 이용 자주 묻는 질문</h2>%s</div></section>' % faq_html(AH.faq_items(HG))
     body += cta_band("먼저 무료로 검사해 보세요", "고칠 문장이 많을 때만 결제하면 됩니다. 문서 1건, 20만 자까지 같은 값입니다.")
-    page("pricing/", "요금 · AI 윤문 문서 1건 19,000원, 검사는 무료 | " + BRAND, BRAND + " 요금. 검사는 무료이고, AI 윤문은 문서 1건 19,000원(정가 39,000원, 20만 자까지)입니다. 결제하면 바로 시작해 같은 형식의 파일과 결과확인서(PDF)를 드립니다.",
+    page("pricing/", "요금 · AI 티 없애기 문서 1건 39,000원, 검사는 무료 | " + BRAND, BRAND + " 요금. 검사는 무료이고, AI 티 없애기는 문서 1건 39,000원(정가 300,000원, 20만 자까지)입니다. 결제하면 바로 시작해 같은 형식의 파일과 결과확인서(PDF)를 드립니다.",
          body, ld=AH.ld(HG)[:1] + [ld_faq(AH.faq_items(HG)), ld_crumbs(trail)], priority="0.9", extra_head=AH.css_link(HG), tail=AH.tail_scripts(VER))
 
 
@@ -610,7 +610,7 @@ def merged_faq():
 
 def build_faq():
     trail = [("자주 묻는 질문", "faq/")]
-    groups = [("AI 윤문 · 문서 개선(문서 1건 19,000원)", AH.faq_items(HG)), ("서비스와 사용", [x for x in P.HOME["faq"] + P.MORE_FAQ if faq_ok(*x)]), ("논문 · 과제 · 자기소개서와 AI 판정", [x for x in merged_faq() if faq_ok(*x)])]   # 12.07 맨 앞 묶음 더함, 12.14 토큰 묶음(결제와 토큰) 뺌
+    groups = [("AI 티 없애기(문서 1건 39,000원)", AH.faq_items(HG)), ("서비스와 사용", [x for x in P.HOME["faq"] + P.MORE_FAQ if faq_ok(*x)]), ("논문 · 과제 · 자기소개서와 AI 판정", [x for x in merged_faq() if faq_ok(*x)])]   # 12.07 맨 앞 묶음 더함, 12.14 토큰 묶음(결제와 토큰) 뺌
     allq = [x for _, L in groups for x in L]
     body = '<section class="ph"><div class="wrap">%s<h1 class="h1">자주 묻는 질문</h1><p class="lead">AI 윤문과 문서 개선, 한글 · 워드 · PDF 파일, AI 작성률, 문서 1건 결제에 대해 자주 받는 질문을 모았습니다.</p></div></section>' % crumbs_html(trail)
     body += '<section class="sec-s"><div class="wrap-n">%s</div></section>' % "".join('<h2 class="faq-h">%s</h2>%s' % (h, faq_html(L)) for h, L in groups)
@@ -802,7 +802,7 @@ def llms_txt(pages=None):
     L = ["# 한국휴머나이징 (Korean Humanizing)", "",
          "> AI가 쓴 한국어 문서를 우리말답게 윤문하는 서비스. 한글(HWP · HWPX) · 워드(DOCX) · PDF · 텍스트 파일을 무료로 검사하고, 결제하면 문서 전체를 윤문해 같은 형식의 파일과 이메일로 돌려 드립니다.", "",
          "- 사이트: %s/" % SITE, "- 운영: 성균관컨설팅(사업자등록번호 272-32-01885) · 문의 token@humanizing.ai.kr",
-         "- 상품: AI 윤문 문서 1건 19,000원(정가 39,000원, 부가세 포함, %s까지). 결제는 운영사 성균관컨설팅 안전결제(회원가입 없음)" % AH.MAX_CHARS,
+         "- 상품: AI 티 없애기 문서 1건 39,000원(정가 300,000원, 부가세 포함, %s까지). 결제는 운영사 성균관컨설팅 안전결제(회원가입 없음)" % AH.MAX_CHARS,
          "- 돌려받는 형식: 한글 · 워드는 바뀐 문단만 고친 같은 형식, PDF는 본문 글로 만든 새 PDF, 텍스트는 같은 형식, 붙여 넣은 글은 워드 파일. AI 작성률 검사 결과확인서(PDF) 함께",
          "- 하는 일: 번역투 · 명사 나열 · 긴 문장 · 겹말처럼 AI가 쓴 티가 나는 문장을 윤문(맞춤법 검사기는 아님). 숫자 · 인용 · 고유명사는 그대로",
          "- 엔진: 생성 AI 없이 규칙 기반 한국어 문장 엔진 · 문장 단위 결정적 판별 모델(같은 글은 같은 값)",
