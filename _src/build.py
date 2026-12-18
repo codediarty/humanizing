@@ -187,7 +187,7 @@ ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": BRAND, "alternate
 WEBSITE = {"@type": "WebSite", "@id": SITE + "/#website", "name": BRAND, "alternateName": [BRAND_SP, BRAND_EN, BRAND + " AI 윤문"], "url": SITE + "/", "inLanguage": "ko-KR", "publisher": {"@id": SITE + "/#org"}}   # 12.07(예전 셋째 이름: 한국휴머나이징 AI 휴머나이저)
 APP = {"@type": "WebApplication", "@id": SITE + "/#app", "name": BRAND + " AI 윤문", "url": SITE + "/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web",
        "inLanguage": "ko-KR", "description": "AI가 쓴 한국어 문서를 우리말답게 윤문합니다. 한글 · 워드 · PDF 파일을 무료로 검사하고, 결제하면 문서 전체를 윤문해 같은 형식의 파일로 돌려 드립니다(문서 1건 39,000원).",
-       "featureList": ["무료 검사(20만 자)", "AI가 쓴 티가 나는 문장 표시", "AI 윤문 · AI 문장 교정(한국어 전용 엔진, 생성 AI 없음)", "한글 HWP · HWPX · 워드 DOCX 파일은 같은 형식으로", "PDF · 텍스트 파일 지원", "숫자 · 이름 · 인용 보존"],
+       "featureList": ["무료 검사", "AI가 쓴 티가 나는 문장 표시", "AI 윤문 · AI 문장 교정(한국어 전용 엔진, 생성 AI 없음)", "한글 HWP · HWPX · 워드 DOCX 파일은 같은 형식으로", "PDF · 텍스트 파일 지원", "숫자 · 이름 · 인용 보존"],
        "offers": {"@type": "AggregateOffer", "priceCurrency": "KRW", "lowPrice": "0", "highPrice": "39000", "offerCount": "2"}, "publisher": {"@id": SITE + "/#org"}}
 
 
@@ -579,11 +579,11 @@ def build_pricing():
     trail = [("요금", "pricing/")]
     # 2026.12.14 대표 '카피체크 자동 개선인데 왜 토큰이고 상품도 그렇지 … 형제들도 언매칭 아니야?': 요금 쪽은 AI 윤문(문서 1건 19,000원) 하나만.
     #   예전 아래 칸 '여러 글을 직접 다듬는다면, 토큰 충전'(pricing_cards · calc_block) · P.pricing_detail · MK.PRICING_MORE · P.PRICE_FAQ 는 이 쪽에서 뺌(함수는 남김, 토큰 도구 /humanize/ 는 그대로)
-    body = ('<section class="ph ph-price"><div class="wrap">%s<h1 class="h1">한국휴머나이징 요금</h1><p class="lead">검사는 언제나 무료이고, AI 티 없애기는 문서 1건 39,000원이에요(20만 자까지). 결제하면 바로 시작해 보통 5분 이내에 올린 것과 같은 형식의 파일로 드려요.</p></div></section>' % crumbs_html(trail)
+    body = ('<section class="ph ph-price"><div class="wrap">%s<h1 class="h1">한국휴머나이징 요금</h1><p class="lead">검사는 언제나 무료이고, AI 티 없애기는 문서 1건 39,000원이에요. 결제하면 바로 시작해 보통 5분 이내에 올린 것과 같은 형식의 파일로 드려요.</p></div></section>' % crumbs_html(trail)
             + AH.price(HG) + AH.how(HG))
     body += '<section class="sec alt"><div class="wrap-n"><h2 class="h2 center">결제 · 이용 자주 묻는 질문</h2>%s</div></section>' % faq_html(AH.faq_items(HG))
-    body += cta_band("먼저 무료로 검사해 보세요", "고칠 문장이 많을 때만 결제하면 됩니다. 문서 1건, 20만 자까지 같은 값입니다.")
-    page("pricing/", "요금 · AI 티 없애기 문서 1건 39,000원, 검사는 무료 | " + BRAND, BRAND + " 요금. 검사는 무료이고, AI 티 없애기는 문서 1건 39,000원(정가 300,000원, 20만 자까지)입니다. 결제하면 바로 시작해 같은 형식의 파일과 결과확인서(PDF)를 드립니다.",
+    body += cta_band("먼저 무료로 검사해 보세요", "고칠 문장이 많을 때만 결제하면 됩니다. 글 길이와 상관없이 문서 1건 같은 값입니다.")
+    page("pricing/", "요금 · AI 티 없애기 문서 1건 39,000원, 검사는 무료 | " + BRAND, BRAND + " 요금. 검사는 무료이고, AI 티 없애기는 문서 1건 39,000원(정가 300,000원)입니다. 결제하면 바로 시작해 같은 형식의 파일과 결과확인서(PDF)를 드립니다.",
          body, ld=AH.ld(HG)[:1] + [ld_faq(AH.faq_items(HG)), ld_crumbs(trail)], priority="0.9", extra_head=AH.css_link(HG), tail=AH.tail_scripts(VER))
 
 
@@ -802,7 +802,7 @@ def llms_txt(pages=None):
     L = ["# 한국휴머나이징 (Korean Humanizing)", "",
          "> AI가 쓴 한국어 문서를 우리말답게 윤문하는 서비스. 한글(HWP · HWPX) · 워드(DOCX) · PDF · 텍스트 파일을 무료로 검사하고, 결제하면 문서 전체를 윤문해 같은 형식의 파일과 이메일로 돌려 드립니다.", "",
          "- 사이트: %s/" % SITE, "- 운영: 성균관컨설팅(사업자등록번호 272-32-01885) · 문의 token@humanizing.ai.kr",
-         "- 상품: AI 티 없애기 문서 1건 39,000원(정가 300,000원, 부가세 포함, %s까지). 결제는 운영사 성균관컨설팅 안전결제(회원가입 없음)" % AH.MAX_CHARS,
+         "- 상품: AI 티 없애기 문서 1건 39,000원(정가 300,000원, 부가세 포함). 결제는 운영사 성균관컨설팅 안전결제(회원가입 없음)",
          "- 돌려받는 형식: 한글 · 워드는 바뀐 문단만 고친 같은 형식, PDF는 본문 글로 만든 새 PDF, 텍스트는 같은 형식, 붙여 넣은 글은 워드 파일. AI 작성률 검사 결과확인서(PDF) 함께",
          "- 하는 일: 번역투 · 명사 나열 · 긴 문장 · 겹말처럼 AI가 쓴 티가 나는 문장을 윤문(맞춤법 검사기는 아님). 숫자 · 인용 · 고유명사는 그대로",
          "- 엔진: 생성 AI 없이 규칙 기반 한국어 문장 엔진 · 문장 단위 결정적 판별 모델(같은 글은 같은 값)",
