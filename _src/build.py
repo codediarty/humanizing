@@ -14,7 +14,7 @@ docs/ 에 페이지 · sitemap.xml · robots.txt · llms.txt · llms-full.txt ·
   검사 칸 · 결제 뒤 흐름은 assets/auto.js(copycheck _src/auto/mk_auto.py 가 만든 한국휴머나이징판, 손님 글에 '자동' 없음). 서버는 AIMarker 서버 KC서버.gs 3.4.0 의 hg(kc5)
 - 주제(겹치지 않는 검색어): AI 윤문 · AI 문장 교정 · AI 문서 교정 · 문장 가독성 · 한글 · 워드 · PDF 파일 AI 검사 · 번역투. 새 쪽 글은 hg_pages.py
 - 형제와 겹치는 예전 쪽(휴머나이저 · 카피킬러 · GPT킬러 · AI 탐지 등)은 지우지 않고 NOINDEX_1207(noindex,follow · 사이트맵 · llms.txt 에서 빠짐)
-- 토큰 도구는 /humanize/ 에 그대로(토큰 메일의 /humanize/?pass= 단추 · 첫 화면으로 온 ?pass= · #buy 는 그리로 넘김). 토큰 상품 162~165 그대로
+- 토큰 도구는 /humanize/ 에 그대로(토큰 메일의 /humanize/?pass= 버튼 · 첫 화면으로 온 ?pass= · #buy 는 그리로 넘김). 토큰 상품 162~165 그대로
 """
 import datetime
 import difflib
@@ -439,7 +439,7 @@ def save_badge(p, tag="p", cls="sv2"):
 
 
 def pricing_cards(cta_text="충전하기"):
-    """요금 카드: 이름 · 한 줄 설명 · 토큰 · 가격(토큰당) · 절약 · '검사와 휴머나이징 서비스 약 N페이지' · 충전 단추(정가 표시 없이, AIMarker 처럼 간단하게)"""
+    """요금 카드: 이름 · 한 줄 설명 · 토큰 · 가격(토큰당) · 절약 · '검사와 휴머나이징 서비스 약 N페이지' · 충전 버튼(정가 표시 없이, AIMarker 처럼 간단하게)"""
     out = []
     for p in PACKS:
         cls = "pk" + (" best" if p.get("best") else (" top" if p.get("top") else ""))
@@ -498,7 +498,7 @@ def eb2_html():
 
 def hero_with_tool(eyebrow, h1, lead, pts=None, cls="hero"):
     """첫 화면: 왼쪽 글(알약 · 제목 · 설명 · 파일 상자 · 장점 · 실측 한 줄) + 오른쪽 실제 엔진 예시, 검사 도구는 바로 아래 넓은 줄.
-    모바일은 글 → 도구 → 예시(id="tool" 그대로라 '무료 검사' 단추 · 모바일 고정 단추가 그대로 씀)"""
+    모바일은 글 → 도구 → 예시(id="tool" 그대로라 '무료 검사' 버튼 · 모바일 고정 버튼이 그대로 씀)"""
     pts = pts or ["한국어 특화 분석 엔진", "원문의 의미 유지", "변환 전후 결과 비교"]   # 2026.11.25 18:05 대표 12번(예전: 한국어 특화 분석 엔진 · 문장 단위 AI 패턴 분석 · 다양한 문서 형식 지원) · 2026.11.24 대표 개편안 4절(예전: 한국어 전용 엔진 · 문장 단위 AI 작성률 · 한글 · 워드 · PDF 그대로)
     return ('<section class="%s hero-dk" id="top"><div class="wrap"><div class="hero-grid hg2"><div class="hero-bg" aria-hidden="true"></div>'
             '<div class="hero-copy"><div class="eb-row"><p class="eyebrow">%s</p>%s</div><h1 class="h1">%s</h1><p class="lead">%s</p>'
@@ -568,7 +568,7 @@ def build_home_1124():   # 12.07 전 첫 화면(토큰 도구, 참고로 남김 
 
 
 def build_humanize():
-    """토큰 도구(토큰 코드를 받은 손님용). 2026.12.07 부터 다시 이 쪽에서 엶(검색 제외, NOINDEX_1207). 메일의 /humanize/?pass= 단추 · 충전 창 #buy- 가 그대로 됨"""
+    """토큰 도구(토큰 코드를 받은 손님용). 2026.12.07 부터 다시 이 쪽에서 엶(검색 제외, NOINDEX_1207). 메일의 /humanize/?pass= 버튼 · 충전 창 #buy- 가 그대로 됨"""
     body = hero_with_tool('<b>토큰</b> AI 작성률 검사 · 휴머나이징', '토큰 코드로 AI 작성률 낮추기', '받은 토큰 코드로 글을 검사하고 사람 문장으로 다듬는 도구입니다. 문서 한 건을 통째로 맡길 때는 <a href="/#price">AI 티 없애기(문서 1건 39,000원)</a>가 더 간편합니다.', cls="hero lp-hero")
     body += demo_json() + P.how_section(ico) + price_section() + cta_band()
     page("humanize/", "토큰 코드로 AI 작성률 낮추기 · 휴머나이징 도구 | " + BRAND, BRAND + " 토큰 도구. 받은 토큰 코드로 한글 · 워드 · PDF 파일의 AI 작성률을 검사하고 AI로 검출된 문장을 사람 문장으로 바꿉니다.",
@@ -758,7 +758,7 @@ MERGED = {}   # 2026.12.07: 첫 화면이 문서 개선 판매 화면이 되어 
 
 def build_redirects():
     """예전 주소로 들어와도 첫 화면 한 곳으로(검색 엔진에는 정본 주소 = 첫 화면). 사이트맵에는 넣지 않음.
-    주소 뒤 ?pass= · #buy- 값은 그대로 넘겨, 토큰 메일의 /humanize/?pass= 단추와 충전 링크가 계속 됨"""
+    주소 뒤 ?pass= · #buy- 값은 그대로 넘겨, 토큰 메일의 /humanize/?pass= 버튼과 충전 링크가 계속 됨"""
     for path, to in MERGED.items():
         d = os.path.join(OUT, path)
         os.makedirs(d, exist_ok=True)
