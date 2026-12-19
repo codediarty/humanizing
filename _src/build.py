@@ -115,14 +115,14 @@ def topbar():
     if not SHOW_TOPBAR:
         return ""
     return ('<div class="tb"><div class="wrap tb-in"><p class="tb-l"><b>한국어 AI 윤문 · AI 문장 교정</b><span>운영 %s</span></p>'
-            '<ul class="tb-r"><li>%s넣은 글은 저장하지 않습니다</li><li>%s회원가입 없이 무료 검사</li><li>%s한글 · 워드 파일 그대로 받기</li></ul></div></div>') % (
+            '<ul class="tb-r"><li>%s넣은 글은 자동 삭제됩니다</li><li>%s회원가입 없이 무료 검사</li><li>%s한글 · 워드 파일 그대로 받기</li></ul></div></div>') % (
         BIZ["name"], ico("lock"), ico("check"), ico("mail"))   # 2026.12.07(예전: 한국어 특화 AI 휴머나이징 · 결제 후 토큰 코드 발급)
 
 
 def trust_strip():
     """2.0 신뢰 디자인: 첫 화면 바로 아래 '믿고 쓰는 이유' 띠(사이트에 이미 있는 사실만)"""
     items = [("shield", "운영사 정보 공개", "%s · 사업자등록번호 %s" % (BIZ["name"], BIZ["no"])),
-             ("lock", "넣은 글은 저장하지 않습니다", "검사와 변환에만 사용하고 남기지 않습니다"),
+             ("lock", "넣은 글은 자동 삭제됩니다", "검사와 변환에만 사용하고 자동 삭제합니다"),
              ("gauge", "변환 전후 같은 기준으로 측정", "같은 글은 언제 넣어도 같은 AI 작성률"),
              ("card", "결제 후 토큰 자동 발급", "운영사 결제 페이지 · 가입 없이 카드 · 간편결제")]
     li = "".join('<li><span class="tr-ic">%s</span><p><b>%s</b><span>%s</span></p></li>' % (ico(i), t, d) for i, t, d in items)
@@ -866,8 +866,8 @@ def verify():
                     bad.append("합친 쪽 링크 " + u + " in " + os.path.join(dp, f))
             rel = os.path.relpath(os.path.join(dp, f), OUT).replace("\\", "/")
             relp = "" if rel == "index.html" else (rel[:-len("index.html")] if rel.endswith("/index.html") else rel)
-            if relp in NOAUTO_PATHS and "자동" in visible(s):
-                i = visible(s).find("자동")
+            if relp in NOAUTO_PATHS and "자동" in visible(s).replace("자동 삭제", ""):   # 2026.12.20 '자동 삭제'는 대표가 정한 말
+                i = visible(s).replace("자동 삭제", "    ").find("자동")
                 bad.append("'자동' 글자 " + (relp or "/") + " : " + visible(s)[max(0, i - 40):i + 20].strip())
             for w in ["충분", "수강", "자격증", "선착순", "민간", "수료"]:
                 if relp in NOAUTO_PATHS and w in visible(s):
