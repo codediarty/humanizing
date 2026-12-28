@@ -253,7 +253,7 @@ def page(path, title, desc, body, *, ld=None, tool=False, og=None, ptype="websit
             '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s">' % (esc(title), esc(desc), url),
             '<meta property="og:image" content="%s"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="%s">' % (ogimg, esc(BRAND + " · 자소서 AI 첨삭 · AI 티 없애기")),
             '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="%s"><meta name="twitter:description" content="%s"><meta name="twitter:image" content="%s">' % (esc(title), esc(desc), ogimg),
-            '<meta name="theme-color" content="#0f1218"><meta name="format-detection" content="telephone=no"><meta name="author" content="%s">' % BRAND,
+            '<meta name="theme-color" content="#0c1a3a"><meta name="format-detection" content="telephone=no"><meta name="author" content="%s">' % BRAND,
             # 아이콘 주소에 판(v)을 붙여, 바뀐 K 아이콘을 브라우저가 다시 받게(한국휴머나이저 22:22 와 같게)
             ('<link rel="icon" href="/favicon.ico?v=%s" sizes="any"><link rel="icon" href="/assets/img/favicon.svg?v=%s" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=%s"><link rel="manifest" href="/site.webmanifest?v=%s">' % (VER, VER, VER, VER)),
             '<link rel="alternate" type="application/rss+xml" title="%s 가이드" href="/rss.xml">' % BRAND]
@@ -267,6 +267,8 @@ def page(path, title, desc, body, *, ld=None, tool=False, og=None, ptype="websit
         head.append('<meta name="msvalidate.01" content="%s">' % BING_VERIFY)
     head.append('<script>document.documentElement.className+=" js";setTimeout(function(){if(!window.HZ_SITE){var a=document.querySelectorAll(".rv");for(var i=0;i<a.length;i++)a[i].className+=" in"}},3000)</script>')
     head.append('<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">')
+    # 12.28 오후 디자인 2.0: 제목 · 큰 숫자 · 글자 표지는 명조(Noto Serif KR 700, 구글 글꼴이 쓰는 글자만 나눠 받음)
+    head.append('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700&display=swap">')
     if tool:
         head.append('<link rel="stylesheet" href="/assets/tool.css?v=%s">' % VER)
     if not modern:
@@ -810,7 +812,7 @@ def build_seo():
     items = "".join("<item><title>%s</title><link>%s/guide/%s/</link><guid>%s/guide/%s/</guid><pubDate>%s</pubDate><description>%s</description></item>" % (
         esc(g["h1"]), SITE, g["slug"], SITE, g["slug"], datetime.datetime.strptime(g["date"], "%Y-%m-%d").strftime("%a, %d %b %Y 09:00:00 +0900"), esc(g["desc"])) for g in P.GUIDES)
     open(os.path.join(OUT, "rss.xml"), "w", encoding="utf-8").write(JK.rss())   # 12.28 자소서킬러 글 쪽(예전 가이드 글은 검색 제외)
-    open(os.path.join(OUT, "site.webmanifest"), "w", encoding="utf-8").write(json.dumps({"name": BRAND, "short_name": BRAND, "start_url": "/", "display": "standalone", "background_color": "#ffffff", "theme_color": "#0f1218", "lang": "ko",
+    open(os.path.join(OUT, "site.webmanifest"), "w", encoding="utf-8").write(json.dumps({"name": BRAND, "short_name": BRAND, "start_url": "/", "display": "standalone", "background_color": "#ffffff", "theme_color": "#0c1a3a", "lang": "ko",
                                                                                          "icons": [{"src": "/assets/img/logo-192.png?v=" + VER, "sizes": "192x192", "type": "image/png"}, {"src": "/assets/img/logo-512.png?v=" + VER, "sizes": "512x512", "type": "image/png"}]}, ensure_ascii=False))
     open(os.path.join(OUT, INDEXNOW_KEY + ".txt"), "w").write(INDEXNOW_KEY)
     for gf in GOOGLE_FILES:

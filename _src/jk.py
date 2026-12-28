@@ -30,17 +30,18 @@ OFF = int(round((WAS - PRICE) * 100.0 / WAS))
 DATE = C.DATE
 HG = "hg"
 
+# 표지 2.0(12.28 오후): 남색 판 + 흰 명조 '자' + 금색 마침표(_src/brand/make_jk.py 가 만듦). 1.0 의 AI 글자 + 빨간 취소선은 뺌
 MARK = open(os.path.join(HERE, "brand", "jk_mark.svg"), encoding="utf-8").read().strip()
 MARK_I = MARK.replace("<svg ", '<svg aria-hidden="true" focusable="false" ', 1)
+MARK_DARK = open(os.path.join(HERE, "brand", "jk_mark_dark.svg"), encoding="utf-8").read().strip().replace("<svg ", '<svg aria-hidden="true" focusable="false" ', 1)   # 어두운 바닥용(흰 판 · 남색 글자)
 
 
 def ic(name, cls="jk-ic"):
     return '<svg class="%s" viewBox="0 0 24 24" aria-hidden="true">%s</svg>' % (cls, ICONS.get(name, ""))
 
 
-LOGO = '<a class="jk-logo" href="/" aria-label="%s 홈">%s<span class="jk-logo__t">자소서<b>킬러</b></span></a>' % (BRAND, MARK_I)
-MARK_DARK = MARK_I.replace('fill="#0F1218"', 'fill="#FFFFFF"', 1).replace('fill="#fff"', 'fill="#0F1218"', 1)   # 어두운 바닥용(흰 판 · 잉크 글자)
-LOGO_DARK = '<a class="jk-logo" href="/" aria-label="%s 홈">%s<span class="jk-logo__t">자소서<b>킬러</b></span></a>' % (BRAND, MARK_DARK)
+LOGO = '<a class="jk-logo" href="/" aria-label="%s 홈">%s<span class="jk-logo__t">자소서킬러</span></a>' % (BRAND, MARK_I)
+LOGO_DARK = '<a class="jk-logo" href="/" aria-label="%s 홈">%s<span class="jk-logo__t">자소서킬러</span></a>' % (BRAND, MARK_DARK)
 ICON_BY_PATH = {"chatgpt-resume/": "chat", "ai-prompt/": "sparkle", "ai-signs/": "eye", "ai-experience/": "cpu", "resume-style/": "pen", "edit-site/": "scale",
                 "large-company/": "layers", "public-company/": "shield", "new-grad/": "flag", "experienced/": "trend",
                 "modoo-startup/": "rocket", "business-plan/": "target", "study-plan/": "cap", "scholarship/": "badge", "application/": "send", "character-count/": "sliders"}
@@ -202,8 +203,11 @@ def hero_home(AH):
     pr = ('<ul class="jk-proof"><li>%s실제 자소서 <span class="r">%d%%</span>&nbsp;→&nbsp;<span class="g">%d%%</span></li><li>%s회원가입 없이 무료 진단</li><li data-nosnippet>%s<b>%s</b></li></ul>'
           % (ic("check"), S["before"]["rate"], S["after"]["rate"], ic("check"), ic("check"), CK_CHIP))
     return ('<section class="jk-hero" id="top"><div class="jk-w jk-hero__in"><div class="jk-hero__copy">' + eb("자소서 AI 첨삭 · 자소서 AI 티 없애기") +
-            '<h1 class="jk-h1">AI로 쓴 자소서,<br><span class="jk-kill">AI 티</span> 하나 없이.</h1>'
-            '<p class="jk-lead">자소서킬러는 서류에서 <b>AI로 잡히는 문장</b>을 골라 사람이 쓴 문장으로 고쳐 드려요. 습니다체와 내 경험, 숫자는 그대로 두고요. 진단은 무료, 고치면 5분 안에 올린 파일 그대로 받아요.</p>'
+            # 12.28 12:09 대표 '찍 긋는 스타일 별로': 'AI 티' 취소선(jk-kill) 뺌, 끝 마침표는 표지와 같은 금색 네모(jk-pd, 글자는 그대로)
+            '<h1 class="jk-h1">AI로 쓴 자소서,<br>AI 티 하나 없이<span class="jk-pd">.</span></h1>'
+            # 12.28 12:17 대표 '습니다체와 내 경험, 숫자는 그대로 두고요 > 원문은 유지하고, AI 작성 패턴만 정밀하게 개선합니다. AI 필터링으로 인해 서류 심사에서 불이익을 받지 않도록 점검하세요. 경각심 느끼게'
+            '<p class="jk-lead">원문은 유지하고, <b>AI 작성 패턴만 정밀하게</b> 개선합니다. 서류에서 AI로 잡히는 문장만 골라 사람이 쓴 문장으로 고치고, 고친 파일은 5분 안에 올린 형식 그대로 받습니다.</p>'
+            '<p class="jk-alert">' + ic("alert") + '<span>AI 필터링으로 서류 심사에서 불이익을 받지 않도록, <b>제출 전에 반드시 점검하세요.</b></span></p>'
             + pr +
             '<div class="jk-hero__cta"><a class="jk-btn jk-btn--p jk-btn--l" href="#tool" data-tool>' + ic("search") + '무료로 AI 티 진단하기</a>'
             '<p class="jk-hero__price"><s>정가 300,000원</s> <b>39,000원</b> · 자소서 1건</p></div></div>'
@@ -420,7 +424,7 @@ def build_home(ns):
 
 def land_hero(AH, crumbs, eyebrow, h1, lead, doc=False, label="지금 바로 무료 진단"):
     return ('<section class="jk-hero jk-hero--land" id="top"><div class="jk-w jk-hero__in"><div class="jk-hero__copy">%s%s<h1 class="jk-h1 jk-h1--s">%s</h1><p class="jk-lead">%s</p>%s</div>%s</div></section>'
-            % (crumbs, eb(esc(eyebrow)), h1, lead, proof(doc), tool_card(AH, label)))
+            % (crumbs, eb(esc(eyebrow)), h1.replace("<br>", " <br>"), lead, proof(doc), tool_card(AH, label)))   # br 앞 띄어쓰기: 휴대폰에서 br 을 숨겨도 낱말이 붙지 않게
 
 
 TONE_REP = [("<b>위 검사 칸에 넣은 글을 그대로 가져올 수 있어요.</b>", "<b>위 진단 칸에 넣은 글을 그대로 가져올 수 있어요.</b>"),
@@ -495,7 +499,7 @@ def build_pricing(ns):
 
 def simple_hero(trail, eyebrow, h1, lead, wide=False):
     return ('<section class="jk-hero jk-hero--land jk-hero--one"><div class="jk-w%s">%s%s<h1 class="jk-h1 jk-h1--s">%s</h1><p class="jk-lead">%s</p></div></section>'
-            % ("" if wide else " jk-w--n", crumbs_html(trail), eb(esc(eyebrow)), h1, lead))
+            % ("" if wide else " jk-w--n", crumbs_html(trail), eb(esc(eyebrow)), h1.replace("<br>", " <br>"), lead))
 
 
 def build_faq(ns):
