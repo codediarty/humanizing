@@ -7,7 +7,7 @@
   1) 화면에 쓰는 이름: 설정의 brandView(자소서킬러)를 먼저 씀. 서버 · 결제 연결에 쓰는 brand(한국휴머나이징)는 그대로
   2) 결과확인서(PDF) 머리: '한국휴머나이징' 칸을 더해 자소서킬러 표지 · 이름으로(예전에는 표가 없어 카피클린 이름으로 나감)
   3) '예시 글로 체험하기' 글: 논문 서론 대신 실제로 잰 자기소개서 예시(demo.json 자기소개서_성장과정, 2026.11.21)
-- auto-jk.css: 파랑(#145ce0 무리)을 자소서킬러 잉크 남색으로 바꿈(디자인 2.0, 어두운 판 위 강조는 금색)
+- auto-jk.css: 파랑(#145ce0 무리)을 자소서킬러 로고의 파랑→보라 무리로 바꿈(디자인 3.0)
 - jk-tone.js: AI 티 점검기(resume-tone.js)의 안내 글에서 '검사 칸 · 표절검사'를 '진단 칸'으로
 """
 import hashlib
@@ -21,25 +21,25 @@ ASSETS = os.path.join(os.path.dirname(HERE), "docs", "assets")
 VIEW = "자소서킬러"
 SAMPLE_NAME = "예시 자소서(성장과정)"
 
-CERT = {"ko": "자소서킬러", "en": "JASOSEO KILLER", "domain": "humanizing.ai.kr", "op": "성균관컨설팅", "color": "#0C1A3A", "soft": "#EEF1F7",
+CERT = {"ko": "자소서킬러", "en": "JASOSEO KILLER", "domain": "humanizing.ai.kr", "op": "성균관컨설팅", "color": "#3B4CF5", "soft": "#EEF0FF",
         "img": "assets/img/jk-cert-logo.png", "imgH": 28, "logoText": True, "wm": "JASOSEO KILLER",
         "engine": "자소서킬러 판별 엔진", "crit": "자소서킬러 판정 기준 1.6"}
 
-CSS_MAP = [   # 디자인 2.0(12.28 오후): 파랑 무리를 잉크 남색 무리로, 어두운 판 위 밝은 강조는 금색으로
-    ("#145ce0", "#0c1a3a"), ("#0f4fc4", "#0a1530"), ("#0b3a8f", "#0c1a3a"), ("#eef3fd", "#eef1f7"), ("#cddcf6", "#d3dae8"),
-    ("#1a56d6", "#1c2d5a"), ("#0e3a99", "#10204a"), ("#082657", "#091430"), ("#a8c4f5", "#e3c88f"),
-    ("#2a6ff0", "#2b3f78"), ("#1a62e6", "#1c2d5a"), ("#1450c8", "#1b2d5c"), ("#f5f8fe", "#f6f8fc"), ("#fbfcff", "#fbfcfe"),
-    ("rgba(20,92,224,", "rgba(12,26,58,"), ("rgba(42,111,240,", "rgba(43,63,120,"), ("rgba(238,243,253,", "rgba(238,241,247,"),
-    ("rgba(120,165,250,", "rgba(201,164,92,"), ("rgba(8,38,87,", "rgba(9,20,48,"),
+CSS_MAP = [   # 디자인 3.0(12.28 오후): 파랑 무리를 로고의 파랑→보라 무리로(결제 판도 남색이 아닌 브랜드 색)
+    ("#145ce0", "#3b4cf5"), ("#0f4fc4", "#3a2fd6"), ("#0b3a8f", "#2b2399"), ("#eef3fd", "#eef0ff"), ("#cddcf6", "#d6dafe"),
+    ("#1a56d6", "#2d63ff"), ("#0e3a99", "#3a2bc9"), ("#082657", "#2a1a8c"), ("#a8c4f5", "#c3cbff"),
+    ("#2a6ff0", "#4a5bff"), ("#1a62e6", "#2d63ff"), ("#1450c8", "#2d5bf5"), ("#f5f8fe", "#f6f7ff"), ("#fbfcff", "#fbfbff"),
+    ("rgba(20,92,224,", "rgba(59,76,245,"), ("rgba(42,111,240,", "rgba(74,91,255,"), ("rgba(238,243,253,", "rgba(238,240,255,"),
+    ("rgba(120,165,250,", "rgba(150,130,255,"), ("rgba(8,38,87,", "rgba(42,26,140,"),
 ]
 
 # 자소서킬러 쪽에만 더하는 모양(검사 칸 둘레를 사이트 카드 모양과 맞춤)
 CSS_EXTRA = """
-/* 자소서킬러 덧붙임(2026.12.28 디자인 2.0, _src/jk_assets.py) */
+/* 자소서킬러 덧붙임(2026.12.28 디자인 3.0, _src/jk_assets.py) */
 .kc .kc-tool{border-radius:18px}
 .kc .kc-go{letter-spacing:-.02em}
 .jk-toolcard .kc .kc-tool__live{font-weight:800}
-.kc .kc-go:disabled{background:#c9d0dd}
+.kc .kc-go:disabled{background:#cdd2dc}
 """
 
 TONE_REP = [

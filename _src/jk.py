@@ -9,6 +9,7 @@
 """
 import difflib
 import html
+import hashlib
 import json
 import os
 import re
@@ -30,18 +31,21 @@ OFF = int(round((WAS - PRICE) * 100.0 / WAS))
 DATE = C.DATE
 HG = "hg"
 
-# 표지 2.0(12.28 오후): 남색 판 + 흰 명조 '자' + 금색 마침표(_src/brand/make_jk.py 가 만듦). 1.0 의 AI 글자 + 빨간 취소선은 뺌
-MARK = open(os.path.join(HERE, "brand", "jk_mark.svg"), encoding="utf-8").read().strip()
-MARK_I = MARK.replace("<svg ", '<svg aria-hidden="true" focusable="false" ', 1)
-MARK_DARK = open(os.path.join(HERE, "brand", "jk_mark_dark.svg"), encoding="utf-8").read().strip().replace("<svg ", '<svg aria-hidden="true" focusable="false" ', 1)   # 어두운 바닥용(흰 판 · 남색 글자)
+# 로고 3.0(12.28 12:52 대표가 준 로고 그림을 벡터로 다듬음, _src/brand/make_jk.py · logo_lib.py 가 만듦): 문서 판 + 파랑→보라 체크 + 기울인 '자소서킬러'
+#   머리 · 바닥은 같은 그림 파일(docs/assets/img/jk-logo.svg)을 불러 씀(한 번 받으면 모든 쪽에서 다시 씀). 2.0 명조 '자.' · 1.0 'AI' 취소선 표지는 쓰지 않음
+_LOGO_SVG = open(os.path.join(HERE, "brand", "jk_logo.svg"), encoding="utf-8").read()
+_LOGO_V = hashlib.md5(_LOGO_SVG.encode("utf-8")).hexdigest()[:8]
+_m = re.search(r'viewBox="[-\d.]+ [-\d.]+ ([\d.]+) ([\d.]+)"', _LOGO_SVG)
+_LOGO_W = int(round(36 * float(_m.group(1)) / float(_m.group(2))))
+LOGO_IMG = '<img src="/assets/img/jk-logo.svg?v=%s" alt="%s" width="%d" height="36" decoding="async">' % (_LOGO_V, "자소서킬러", _LOGO_W)
 
 
 def ic(name, cls="jk-ic"):
     return '<svg class="%s" viewBox="0 0 24 24" aria-hidden="true">%s</svg>' % (cls, ICONS.get(name, ""))
 
 
-LOGO = '<a class="jk-logo" href="/" aria-label="%s 홈">%s<span class="jk-logo__t">자소서킬러</span></a>' % (BRAND, MARK_I)
-LOGO_DARK = '<a class="jk-logo" href="/" aria-label="%s 홈">%s<span class="jk-logo__t">자소서킬러</span></a>' % (BRAND, MARK_DARK)
+LOGO = '<a class="jk-logo" href="/" aria-label="%s 홈">%s</a>' % (BRAND, LOGO_IMG)
+LOGO_DARK = LOGO   # 바닥도 밝은 바탕(3.0)이라 같은 로고
 ICON_BY_PATH = {"chatgpt-resume/": "chat", "ai-prompt/": "sparkle", "ai-signs/": "eye", "ai-experience/": "cpu", "resume-style/": "pen", "edit-site/": "scale",
                 "large-company/": "layers", "public-company/": "shield", "new-grad/": "flag", "experienced/": "trend",
                 "modoo-startup/": "rocket", "business-plan/": "target", "study-plan/": "cap", "scholarship/": "badge", "application/": "send", "character-count/": "sliders"}
@@ -200,11 +204,13 @@ def hero_home(AH):
     S = sample()
     # 2026.12.28 10:58 대표 '카피킬러 AI작성률 저감효과 이걸 적어줘 저 박스 하나에': 셋째 알약(예전 HWP · DOCX · PDF · TXT, 형식은 진단 칸 안내에 있음).
     #   검색 결과 설명글에는 안 나오게 data-nosnippet(카피클린 검색어와 겹치지 않게)
-    pr = ('<ul class="jk-proof"><li>%s실제 자소서 <span class="r">%d%%</span>&nbsp;→&nbsp;<span class="g">%d%%</span></li><li>%s회원가입 없이 무료 진단</li><li data-nosnippet>%s<b>%s</b></li></ul>'
-          % (ic("check"), S["before"]["rate"], S["after"]["rate"], ic("check"), ic("check"), CK_CHIP))
+    # 12.28 12:50 대표 '저감 효과 옆에 박스 공간에 AI 필터링 방지 이런거 적어': 넷째 알약(둘째 줄 빈자리)
+    pr = ('<ul class="jk-proof"><li>%s실제 자소서 <span class="r">%d%%</span>&nbsp;→&nbsp;<span class="g">%d%%</span></li><li>%s회원가입 없이 무료 진단</li><li data-nosnippet>%s<b>%s</b></li>'
+          '<li class="jk-proof--b">%s<b>AI 필터링 방지</b></li></ul>'
+          % (ic("check"), S["before"]["rate"], S["after"]["rate"], ic("check"), ic("check"), CK_CHIP, ic("shield")))
     return ('<section class="jk-hero" id="top"><div class="jk-w jk-hero__in"><div class="jk-hero__copy">' + eb("자소서 AI 첨삭 · 자소서 AI 티 없애기") +
-            # 12.28 12:09 대표 '찍 긋는 스타일 별로': 'AI 티' 취소선(jk-kill) 뺌, 끝 마침표는 표지와 같은 금색 네모(jk-pd, 글자는 그대로)
-            '<h1 class="jk-h1">AI로 쓴 자소서,<br>AI 티 하나 없이<span class="jk-pd">.</span></h1>'
+            # 12.28 12:09 대표 '찍 긋는 스타일 별로': 'AI 티' 취소선(jk-kill) 뺌. 3.0: 둘째 줄은 로고 '킬러'처럼 파랑→보라 글자
+            '<h1 class="jk-h1">AI로 쓴 자소서,<br><em>AI 티 하나 없이.</em></h1>'
             # 12.28 12:17 대표 '습니다체와 내 경험, 숫자는 그대로 두고요 > 원문은 유지하고, AI 작성 패턴만 정밀하게 개선합니다. AI 필터링으로 인해 서류 심사에서 불이익을 받지 않도록 점검하세요. 경각심 느끼게'
             '<p class="jk-lead">원문은 유지하고, <b>AI 작성 패턴만 정밀하게</b> 개선합니다. 서류에서 AI로 잡히는 문장만 골라 사람이 쓴 문장으로 고치고, 고친 파일은 5분 안에 올린 형식 그대로 받습니다.</p>'
             '<p class="jk-alert">' + ic("alert") + '<span>AI 필터링으로 서류 심사에서 불이익을 받지 않도록, <b>제출 전에 반드시 점검하세요.</b></span></p>'
