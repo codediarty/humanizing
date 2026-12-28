@@ -32,7 +32,8 @@ MARK_DARK = mark(bg=PAPER, fg=INK)          # 어두운 바닥용: 흰 판 + 남
 MARK_SQ = mark(rx=0)                        # 애플 홈 화면 아이콘(기기가 둥글림)
 
 CSS = ("*{margin:0;padding:0;box-sizing:border-box}html,body{font-family:'Pretendard',sans-serif;-webkit-font-smoothing:antialiased}"
-       ".se{font-family:'Noto Serif KR',serif;font-weight:700}.pd{color:#C9A45C}")
+       ".se{font-family:'Noto Serif KR',serif;font-weight:700}"
+       ".pd{position:relative;color:transparent}.pd::after{content:'';position:absolute;left:.06em;bottom:.2em;width:.15em;height:.15em;border-radius:.03em;background:#C9A45C}")   # 표지 · 사이트 제목과 같은 금색 네모 마침표
 
 
 def card_html(left, top, wid):
