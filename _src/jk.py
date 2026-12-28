@@ -192,10 +192,15 @@ def proof(doc=False):
     return ('<ul class="jk-proof"><li>%s회원가입 없이 무료 진단</li><li>%s%s <b>39,000원</b></li><li>%s보통 5분 안에 완료</li></ul>' % (ic("check"), ic("check"), unit, ic("check")))
 
 
+CK_CHIP = "카피킬러 AI 작성률 저감 효과"   # 색인 쪽에서 '카피킬러'를 쓰는 유일한 곳(대표 지시, check_page 가 이 말만 허용)
+
+
 def hero_home(AH):
     S = sample()
-    pr = ('<ul class="jk-proof"><li>%s실제 자소서 <span class="r">%d%%</span>&nbsp;→&nbsp;<span class="g">%d%%</span></li><li>%s회원가입 없이 무료 진단</li><li>%sHWP · DOCX · PDF · TXT</li></ul>'
-          % (ic("check"), S["before"]["rate"], S["after"]["rate"], ic("check"), ic("check")))
+    # 2026.12.28 10:58 대표 '카피킬러 AI작성률 저감효과 이걸 적어줘 저 박스 하나에': 셋째 알약(예전 HWP · DOCX · PDF · TXT, 형식은 진단 칸 안내에 있음).
+    #   검색 결과 설명글에는 안 나오게 data-nosnippet(카피클린 검색어와 겹치지 않게)
+    pr = ('<ul class="jk-proof"><li>%s실제 자소서 <span class="r">%d%%</span>&nbsp;→&nbsp;<span class="g">%d%%</span></li><li>%s회원가입 없이 무료 진단</li><li data-nosnippet>%s<b>%s</b></li></ul>'
+          % (ic("check"), S["before"]["rate"], S["after"]["rate"], ic("check"), ic("check"), CK_CHIP))
     return ('<section class="jk-hero" id="top"><div class="jk-w jk-hero__in"><div class="jk-hero__copy">' + eb("자소서 AI 첨삭 · 자소서 AI 티 없애기") +
             '<h1 class="jk-h1">AI로 쓴 자소서,<br><span class="jk-kill">AI 티</span> 하나 없이.</h1>'
             '<p class="jk-lead">자소서킬러는 서류에서 <b>AI로 잡히는 문장</b>을 골라 사람이 쓴 문장으로 고쳐 드려요. 습니다체와 내 경험, 숫자는 그대로 두고요. 진단은 무료, 고치면 5분 안에 올린 파일 그대로 받아요.</p>'
@@ -648,7 +653,7 @@ TITLE_BANNED = ["AI 티 안 나게", "판독기", "판별기", "탐지기", "휴
 
 def check_page(rel, s, visible):
     bad = []
-    v = visible(s)
+    v = visible(s).replace(CK_CHIP, "")   # 12.28 대표 지시로 첫 화면 알약 하나만 허용
     title = re.search(r"<title>(.*?)</title>", s, re.S).group(1)
     desc = (re.search(r'<meta name="description" content="([^"]*)"', s) or [None, ""])[1]
     for w in BANNED:
