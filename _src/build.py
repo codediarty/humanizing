@@ -35,15 +35,20 @@ import auto_home as AH  # noqa: E402   2026.12.07 문서 개선 판매 화면(co
 import tool1212 as TK  # noqa: E402   2026.12.12 대학 과제 · 자소서 무료 도구 쪽(형제끼리 겹치지 않게 사이트마다 하나, 글은 브라우저 안에서만)
 import resume1212 as RS  # noqa: E402   2026.12.12 12:28 대표: 자소서 AI 표절검사 · 자소서 AI 티 안 나게 쪽(글자수 세기 쪽은 그대로 두고 여기서 링크)
 import hg_pages as HP  # noqa: E402    2026.12.07 새 검색어 쪽 · 가이드 두 편
+import jk_assets as JA  # noqa: E402    2026.12.28 자소서킬러: 검사 칸 스크립트 · 스타일 자소서킬러판(auto-jk.*) 만들기
+import jk as JK  # noqa: E402           2026.12.28 자소서킬러 전면 개편: 머리 · 바닥 · 첫 화면 · 글 쪽 · 요금 · 질문 · 소개 · 가이드 모음
 
 # ---------------- 설정 ----------------
 SITE = "https://humanizing.ai.kr"
 HOST = "humanizing.ai.kr"
-BRAND = "한국휴머나이징"
-BRAND_SP = "한국 휴머나이징"          # 띄어 쓴 이름(검색용 alternateName 에만. 화면 로고는 2026.11.22 부터 붙여 씀)
-BRAND_EN = "Korean Humanizing"
-VER = "20261218n"   # 2026.12.18 밤 문서 50만 자 · PDF 끝까지 읽는 textin.js(예전 20261207a)
-TODAY = "2026-12-14"   # 12.14 토큰 판매 정리 · 메인과 겹치는 검색어 정리(예전 2026-12-07)
+# 2026.12.28 대표 '이름은 자소서킬러': 사이트 이름을 바꿈(예전 한국휴머나이징 · 한국 휴머나이징 · Korean Humanizing 은 alternateName 에 남김).
+#   결제(아임웹 260 상품 이름) · skkc 공통 코드 · KC서버 hg 칸 · 검사 칸 설정(cfg.brand)은 '한국휴머나이징' 그대로(JK.REG). 바꾸려면 대표 승인 뒤 한꺼번에
+BRAND = "자소서킬러"
+BRAND_SP = "자소서 킬러"
+BRAND_EN = "JASOSEO KILLER"
+OLD_NAMES = ["한국휴머나이징", "한국 휴머나이징", "Korean Humanizing"]
+VER = "20261228a"   # 2026.12.28 자소서킬러(예전 20261218n)
+TODAY = "2026-12-28"   # 12.28 자소서킬러 전면 개편(예전 2026-12-14)
 # 한국휴머나이징 배포(AIMarker 서버 프로젝트 버전 36, 엔진은 AIMarker 와 같음 · 2026.11.21 22:38)
 API = "https://script.google.com/macros/s/AKfycbzLgl7l-cOndrkq5n0SdKLMaSy7_MCcymbFtt590_KCYByazHlQU2G6ynA4lbrUOODOmg/exec"
 SHOP = "https://skkc.co.kr/shop_view?idx=%s&kaiec_buy=1"
@@ -97,7 +102,11 @@ NAV_1124 = [("", "AI 작성률 낮추기"), ("pricing/", "이용 요금"), ("gui
 NAV = [("ai-polish/", "AI 윤문"), ("sentence-correction/", "AI 문장 교정"), ("document-correction/", "문서 교정"), ("pricing/", "요금"), ("faq/", "자주 묻는 질문")]   # 2026.12.07 한국휴머나이징 주제(AI 윤문 · 문장 교정 · 문서 교정)   # 2026.11.24 대표 개편안 3절(요금 → 이용 요금, 가이드 → 이용 가이드)   # 2026.11.23 21:42 대표(한국휴머나이저 · 카피휴먼과 같게): 'AI 휴머나이저(AI 작성률 낮추기)' → 'AI 작성률 낮추기'
 
 
-def header(path):
+def header(path):   # 2026.12.28 자소서킬러 머리(모든 쪽)
+    return JK.header(path)
+
+
+def header_1214(path):   # 12.28 전 머리(참고로 남김, 쓰지 않음)
     nav = "".join('<a href="/%s"%s>%s</a>' % (p, ' aria-current="page"' if path == p else "", t) for p, t in NAV)
     mnav = "".join('<a href="/%s">%s</a>' % (p, t) for p, t in NAV)
     return (topbar() + '<header class="hd" id="hd"><div class="wrap hd-in">%s<nav class="nav" aria-label="주요 메뉴">%s</nav>'
@@ -147,7 +156,11 @@ FT_FILE = [("hwp-ai-check/", "한글(HWP) 파일 AI 검사"), ("word-ai-check/",
 FT_GUIDE = [("guide/noun-chains/", "명사 나열 고치기"), ("guide/redundant-words/", "겹말 · 군더더기 줄이기"), ("guide/why-not-retranslate/", "번역기 두 번 돌리기의 함정")]
 
 
-def footer():
+def footer():   # 2026.12.28 자소서킬러 바닥(모든 쪽)
+    return JK.footer(BIZ)
+
+
+def footer_1214():   # 12.28 전 바닥(참고로 남김, 쓰지 않음)
     cols = [
         ("서비스", [("/#tool", "무료 문서 검사"), ("/#price", "AI 티 없애기 · 39,000원"), ("/pricing/", "이용 요금"), ("/humanize/", "토큰 코드 사용"), ("/faq/", "자주 묻는 질문")]),   # 12.14 메인 검색어 뺌
         ("AI 윤문 · 교정", [("/" + u, t) for u, t in FT_POLISH]),
@@ -179,12 +192,12 @@ def footer_html(cols, about="AI가 쓴 한국어 문서를 우리말답게 윤�
 
 
 # ---------------- 구조화 데이터 ----------------
-ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": BRAND, "alternateName": [BRAND_SP, BRAND_EN, HOST], "url": SITE + "/",
+ORG = {"@type": "Organization", "@id": SITE + "/#org", "name": BRAND, "alternateName": [BRAND_SP, BRAND_EN] + OLD_NAMES + [HOST], "url": SITE + "/",
        "logo": {"@type": "ImageObject", "url": SITE + "/assets/img/logo-512.png", "width": 512, "height": 512},
        "parentOrganization": {"@type": "Organization", "name": BIZ["name"], "taxID": BIZ["no"]},
        "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": BIZ["mail"], "availableLanguage": ["ko"]},
        "address": {"@type": "PostalAddress", "streetAddress": "서부로 2066 성균관대학교 브릿지팩토리", "addressLocality": "수원시 장안구", "addressRegion": "경기도", "postalCode": "16419", "addressCountry": "KR"}}
-WEBSITE = {"@type": "WebSite", "@id": SITE + "/#website", "name": BRAND, "alternateName": [BRAND_SP, BRAND_EN, BRAND + " AI 윤문"], "url": SITE + "/", "inLanguage": "ko-KR", "publisher": {"@id": SITE + "/#org"}}   # 12.07(예전 셋째 이름: 한국휴머나이징 AI 휴머나이저)
+WEBSITE = {"@type": "WebSite", "@id": SITE + "/#website", "name": BRAND, "alternateName": [BRAND_SP, BRAND_EN, "한국휴머나이징"], "url": SITE + "/", "inLanguage": "ko-KR", "publisher": {"@id": SITE + "/#org"}}   # 12.28(예전 셋째: 한국휴머나이징 AI 윤문)   # 12.07(예전 셋째 이름: 한국휴머나이징 AI 휴머나이저)
 APP = {"@type": "WebApplication", "@id": SITE + "/#app", "name": BRAND + " AI 윤문", "url": SITE + "/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web",
        "inLanguage": "ko-KR", "description": "AI가 쓴 한국어 문서를 우리말답게 윤문합니다. 한글 · 워드 · PDF 파일을 무료로 검사하고, 결제하면 문서 전체를 윤문해 같은 형식의 파일로 돌려 드립니다(문서 1건 39,000원).",
        "featureList": ["무료 검사", "AI가 쓴 티가 나는 문장 표시", "AI 윤문 · AI 문장 교정(한국어 전용 엔진, 생성 AI 없음)", "한글 HWP · HWPX · 워드 DOCX 파일은 같은 형식으로", "PDF · 텍스트 파일 지원", "숫자 · 이름 · 인용 보존"],
@@ -221,8 +234,13 @@ NOINDEX_1207 = {"ai-humanizer/", "lower-ai-rate/", "copykiller/", "gptkiller/", 
                 "guide/under-20-percent/", "guide/human-text-flagged/"}
 
 
-def page(path, title, desc, body, *, ld=None, tool=False, og=None, ptype="website", noindex=False, priority="0.7", lastmod=TODAY, extra_head="", tail=""):
+JK_PATHS = set()   # 2026.12.28 자소서킬러 새 쪽 가운데 색인하는 쪽(verify 가 손님 글 규칙을 따로 봄)
+
+
+def page(path, title, desc, body, *, ld=None, tool=False, og=None, ptype="website", noindex=False, priority="0.7", lastmod=TODAY, extra_head="", tail="", modern=False):
     if path in NOINDEX_1207:
+        noindex = True
+    if not modern:   # 2026.12.28 대표 '카피클린이랑 겹치거나 방해되는건 다 빼도돼': 자소서킬러 새 쪽이 아닌 예전 쪽은 모두 검색 제외(쪽은 그대로 열림)
         noindex = True
     url = SITE + "/" + path
     ogimg = og or (SITE + "/assets/img/og.png")
@@ -233,9 +251,9 @@ def page(path, title, desc, body, *, ld=None, tool=False, og=None, ptype="websit
             '<meta name="robots" content="%s">' % ("noindex,follow" if noindex else "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"),
             '<meta property="og:type" content="%s"><meta property="og:site_name" content="%s"><meta property="og:locale" content="ko_KR">' % (ptype, BRAND),
             '<meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s">' % (esc(title), esc(desc), url),
-            '<meta property="og:image" content="%s"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="%s">' % (ogimg, esc(BRAND + " · AI 작성률 검사와 휴머나이징")),
+            '<meta property="og:image" content="%s"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="%s">' % (ogimg, esc(BRAND + " · 자소서 AI 첨삭 · AI 티 없애기")),
             '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="%s"><meta name="twitter:description" content="%s"><meta name="twitter:image" content="%s">' % (esc(title), esc(desc), ogimg),
-            '<meta name="theme-color" content="#00245a"><meta name="format-detection" content="telephone=no"><meta name="author" content="%s">' % BRAND,
+            '<meta name="theme-color" content="#0f1218"><meta name="format-detection" content="telephone=no"><meta name="author" content="%s">' % BRAND,
             # 아이콘 주소에 판(v)을 붙여, 바뀐 K 아이콘을 브라우저가 다시 받게(한국휴머나이저 22:22 와 같게)
             ('<link rel="icon" href="/favicon.ico?v=%s" sizes="any"><link rel="icon" href="/assets/img/favicon.svg?v=%s" type="image/svg+xml"><link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=%s"><link rel="manifest" href="/site.webmanifest?v=%s">' % (VER, VER, VER, VER)),
             '<link rel="alternate" type="application/rss+xml" title="%s 가이드" href="/rss.xml">' % BRAND]
@@ -251,18 +269,23 @@ def page(path, title, desc, body, *, ld=None, tool=False, og=None, ptype="websit
     head.append('<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">')
     if tool:
         head.append('<link rel="stylesheet" href="/assets/tool.css?v=%s">' % VER)
-    head.append('<link rel="stylesheet" href="/assets/hg.css?v=%s">' % VER)
+    if not modern:
+        head.append('<link rel="stylesheet" href="/assets/hg.css?v=%s">' % VER)
+    head.append('<link rel="stylesheet" href="/assets/jk.css?v=%s">' % JK.AV.get("jkcss", VER))   # 12.28 자소서킬러 머리 · 바닥(모든 쪽), 새 쪽 본문
     head.append(extra_head)
     head.append('<script type="application/ld+json">%s</script>' % json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":")))
     head.append("</head>")
-    scripts = ['<script src="/assets/site.js?v=%s" defer></script>' % VER]
+    scripts = ['<script src="/assets/site.js?v=%s" defer></script>' % VER] if not modern else []
+    scripts.append('<script src="/assets/jk.js?v=%s" defer></script>' % JK.AV.get("jkjs", VER))
     if tool:
         scripts = ['<script>window.HZ_API=%s;</script>' % json.dumps(API),
                    '<script src="/assets/products.js?v=%s" defer></script>' % VER,
                    '<script src="/assets/am.js?v=%s" defer></script>' % VER,
                    '<script src="/assets/textin.js?v=%s" defer></script>' % VER,
                    '<script src="/assets/humanize.js?v=%s" defer></script>' % VER] + scripts
-    doc = "".join(head) + '<body data-root="/">' + '<a class="sr" href="#main">본문 바로가기</a>' + header(path) + '<main id="main">' + body + "</main>" + footer() + "".join(scripts) + tail + "</body></html>"
+    doc = "".join(head) + '<body data-root="/"%s>' % (' class="jk"' if modern else "") + '<a class="sr" href="#main">본문 바로가기</a>' + header(path) + '<main id="main">' + body + "</main>" + footer() + "".join(scripts) + tail + "</body></html>"
+    if not modern:
+        doc = JK.legacy_brand(doc)   # 12.28 예전 쪽 글의 이름만 자소서킬러로(검사 칸 설정 · 구조화 데이터는 그대로)
     fp = os.path.join(OUT, path, "index.html") if path else os.path.join(OUT, "index.html")
     if path == "404.html":
         fp = os.path.join(OUT, "404.html")
@@ -271,6 +294,8 @@ def page(path, title, desc, body, *, ld=None, tool=False, og=None, ptype="websit
         f.write(doc)
     if not noindex:
         PAGES.append((path, title, desc, lastmod, priority))
+        if modern:
+            JK_PATHS.add(path)
 
 
 # ---------------- 검사 도구(엔진 화면, humanize.js 가 움직임) ----------------
@@ -780,12 +805,12 @@ def build_seo():
     bots = ["Googlebot", "Yeti", "Daum", "Bingbot", "GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot", "Applebot-Extended", "CCBot", "Meta-ExternalAgent", "cohere-ai", "DuckAssistBot", "MistralAI-User"]
     rob = "# %s · 검색 엔진과 AI 검색이 모두 읽을 수 있게 엽니다\n" % BRAND + "".join("User-agent: %s\nAllow: /\n\n" % b for b in bots) + "User-agent: *\nAllow: /\nDisallow: /assets/vendor/\n\nSitemap: %s/sitemap.xml\n" % SITE
     open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8").write(rob)
-    open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8").write(llms_txt())
-    open(os.path.join(OUT, "llms-full.txt"), "w", encoding="utf-8").write(llms_full())
+    open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8").write(JK.llms_txt(PAGES))   # 12.28 자소서킬러(예전 llms_txt · llms_full 은 아래에 남김)
+    open(os.path.join(OUT, "llms-full.txt"), "w", encoding="utf-8").write(JK.llms_full(PAGES))
     items = "".join("<item><title>%s</title><link>%s/guide/%s/</link><guid>%s/guide/%s/</guid><pubDate>%s</pubDate><description>%s</description></item>" % (
         esc(g["h1"]), SITE, g["slug"], SITE, g["slug"], datetime.datetime.strptime(g["date"], "%Y-%m-%d").strftime("%a, %d %b %Y 09:00:00 +0900"), esc(g["desc"])) for g in P.GUIDES)
-    open(os.path.join(OUT, "rss.xml"), "w", encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>%s 가이드</title><link>%s/guide/</link><description>AI 윤문 · 문장 교정 가이드</description><language>ko</language>%s</channel></rss>' % (BRAND, SITE, items))
-    open(os.path.join(OUT, "site.webmanifest"), "w", encoding="utf-8").write(json.dumps({"name": BRAND + " AI 윤문", "short_name": BRAND, "start_url": "/", "display": "standalone", "background_color": "#ffffff", "theme_color": "#00245a", "lang": "ko",
+    open(os.path.join(OUT, "rss.xml"), "w", encoding="utf-8").write(JK.rss())   # 12.28 자소서킬러 글 쪽(예전 가이드 글은 검색 제외)
+    open(os.path.join(OUT, "site.webmanifest"), "w", encoding="utf-8").write(json.dumps({"name": BRAND, "short_name": BRAND, "start_url": "/", "display": "standalone", "background_color": "#ffffff", "theme_color": "#0f1218", "lang": "ko",
                                                                                          "icons": [{"src": "/assets/img/logo-192.png?v=" + VER, "sizes": "192x192", "type": "image/png"}, {"src": "/assets/img/logo-512.png?v=" + VER, "sizes": "512x512", "type": "image/png"}]}, ensure_ascii=False))
     open(os.path.join(OUT, INDEXNOW_KEY + ".txt"), "w").write(INDEXNOW_KEY)
     for gf in GOOGLE_FILES:
@@ -872,6 +897,8 @@ def verify():
             for w in ["충분", "수강", "자격증", "선착순", "민간", "수료"]:
                 if relp in NOAUTO_PATHS and w in visible(s):
                     bad.append("쓰지 않는 말 '%s' %s" % (w, relp or "/"))
+            if relp in JK_PATHS:   # 12.28 자소서킬러 색인 쪽 손님 글 규칙(검사 · 표절 · 카피킬러 · 자동 · 줄표 등)
+                bad += JK.check_page(relp, s, visible)
             for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', s, re.S):
                 try:
                     json.loads(m.group(1))
@@ -881,18 +908,17 @@ def verify():
 
 
 if __name__ == "__main__":
-    build_home()
-    build_hg_pages()    # 2026.12.07 새 검색어 쪽(AI 윤문 · 문장 교정 · 문서 교정 · 가독성 · 한글 · 워드 · PDF)
+    # 2026.12.28 자소서킬러 전면 개편: 검사 칸 자소서킬러판(auto-jk.*) → AH 바꿔 끼우기 → 예전 쪽(검색 제외, 지우지 않음) → 새 쪽(같은 주소는 덮어씀)
+    JK.setup(globals(), JA.build())
+    build_hg_pages()    # 2026.12.07 쪽(AI 윤문 · 문장 교정 · 문서 교정 · 가독성 · 한글 · 워드 · PDF): 12.28 부터 검색 제외
     build_humanize()    # 2026.12.07 토큰 도구 쪽 다시(검색 제외)
-    build_pricing()
-    build_faq()
-    build_landings()    # 11.22 오후: 검색어별 쪽 다시(도구가 맨 위, 메뉴는 하나 그대로) · 12.07 형제와 겹치는 쪽은 검색 제외
-    build_results()     # 실제 측정 결과(검색어 쪽들이 이곳으로 이어짐)
+    build_landings()    # 11.22 오후: 검색어별 쪽 다시 · 12.07 형제와 겹치는 쪽은 검색 제외
+    build_results()     # 실제 측정 결과(검색 제외)
     build_redirects()   # 12.07 부터 넘김 쪽 없음(MERGED 비움)
-    build_guides()
-    build_static()
-    TK.build(globals())   # 2026.12.12 대학 과제 · 자소서 무료 도구 쪽(tool1212.py)
-    RS.build(globals())   # 2026.12.12 자소서 AI 표절검사 · AI 티 점검기(resume1212.py)
+    build_guides()      # 예전 가이드 글(검색 제외). guide/ 모음 쪽은 아래 JK 가 새로 씀
+    build_static()      # 예전 소개 · 약관 · 개인정보(아래 JK 가 새로 씀)
+    RS.build(globals())   # 2026.12.12 자소서 AI 표절검사 쪽(12.28 카피클린 검색어와 겹쳐 검색 제외)
+    JK.build_all(globals())   # 첫 화면 · 글 15쪽 · 요금 · 자주 묻는 질문 · 소개 · 가이드 모음 · 자소서 글자수 세기 · 약관 · 개인정보 · 404
     build_seo()
     problems = verify()
     print("pages", len(PAGES), "problems", len(problems))
